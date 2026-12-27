@@ -40,6 +40,7 @@ python -m venv .venv
 | 02 SQLite | 行程、地点、待办和路线接口 | [命令行比对](evidence/02-sqlite.json) · [路网实测](evidence/02-route.json) · [分段明细](evidence/02-legs.png) |
 | 03 AI Chat | 自然语言指令与确认写入 | [模型记录](evidence/03-ollama.json) · [聊天确认](evidence/03-chat.png) · [清单变化](evidence/03-tasks.png) |
 | 04 Ollama 与 RBAC | 登录、授权与地图交互 | [权限实测](evidence/04-roles.json) · [角色管理](evidence/04-admin.png) · [手机页面](evidence/04-mobile.png) |
+| 05 导入导出与附件 | 行程备份、文件预览和任务提取 | [文件结果](evidence/05-import.json) · [网页与数据库](evidence/05-ui.json) · [选点](evidence/05-pin.png) · [附件预览](evidence/05-assistant.png) |
 
 ## 数据与规划
 
@@ -72,3 +73,23 @@ python -m venv .venv
 页面使用 Leaflet、Lucide、Pbf 和 Mapbox Vector Tile，依赖与[许可证](app/static/vendor/LICENSES.txt)随项目提供。六幅上海地标为独立 SVG。地图数据来自 [OpenFreeMap](https://openfreemap.org/) 和 [OpenMapTiles](https://openmaptiles.org/)，© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。`app/static/atlas` 保存上海初始视野 21 块原始矢量瓦片，文件名为 z-x-y.pbf，来源快照为 `20261220_080001_pt`。其他区域和缩放级别从 OpenFreeMap 加载，网络失败时可重试。经纬度来自地图，其他地图的加偏坐标需先转换。
 
 第 01 阶段截图从首个提交的原始文件打开。其余界面截图来自集成后复测，关联的是对应功能，未改写早期提交。
+
+## 备份和附件
+
+- 从「导入导出」下载当前行程 JSON，包含地点、停留时间、备注和清单，不包含登录资料或原账号编号。登录后可将访客导出的 JSON 存为新行程。
+- 在「导入导出」上传 [JSON](examples/trip.json) 或 [UTF-8 CSV](examples/stops.csv)，文件不超过 1 MB。每次导入会创建新行程，原行程不受影响。文件字段、坐标、任务数量校验失败时整份拒绝。
+- 在「旅行助手」选择 [TXT 示例](examples/tasks.txt)，发送「提取待办」，检查预览再点击「确认执行」。限制为 8 KB、2000 字、30 行、每行最多 160 字。TXT 仅交由本机模型或规则处理。聊天附件中的 CSV 和 JSON 也可预览后导入，采用结构化解析。
+- 复核接口包括 `GET /api/export?trip_id=1` 和 `POST /api/import`，后者使用 multipart 的 file 字段。只读账号可以导出自己的行程。
+
+### 本地验证
+
+在已安装 requirements-dev.txt 的环境运行 `python -m pytest -q` 和 `ruff check app tests tools`。可选实测脚本会更新同名证据，请先保留原始记录。
+
+| 命令 | 范围与依赖 |
+| --- | --- |
+| `python tools/check_db.py` | 临时库和 sqlite3 命令行工具，核对权限和事务 |
+| `python tools/check_routes.py` | 联网访问 OSRM，对照 24 种途经点顺序 |
+| `python tools/check_chat.py` | 本机已运行 Ollama 和对应模型，测试清单及附件 |
+| `python tools/check_ui.py` | 占用本机 8167 端口，临时库、sqlite3 CLI、Playwright Chromium，验证选点、编辑删除、应用撤销、附件及导入导出 |
+
+网页实测前执行 `python -m pip install playwright` 和 `python -m playwright install chromium`。浏览器用临时账号运行，默认不读取演示密码。

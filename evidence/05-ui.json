@@ -1,0 +1,434 @@
+{
+  "环境": "Playwright Chromium + Uvicorn 127.0.0.1:8167 + 独立临时 SQLite",
+  "浏览器尺寸": {
+    "width": 1500,
+    "height": 970
+  },
+  "地图点击位置（相对地图左上角，像素）": {
+    "x": 248,
+    "y": 314
+  },
+  "地图自动填入坐标": {
+    "lat": 31.217814,
+    "lng": 121.400743
+  },
+  "页面与数据库": [
+    {
+      "网页操作": "登录后，地图选点前",
+      "SQL": "SELECT id,position,name,lat,lng,minutes FROM stops WHERE trip_id=1 ORDER BY position;",
+      "sqlite3": [
+        {
+          "id": 1,
+          "position": 0,
+          "name": "上海火车站",
+          "lat": 31.251552,
+          "lng": 121.450446,
+          "minutes": 15
+        },
+        {
+          "id": 2,
+          "position": 1,
+          "name": "外滩",
+          "lat": 31.238028,
+          "lng": 121.486139,
+          "minutes": 60
+        },
+        {
+          "id": 3,
+          "position": 2,
+          "name": "静安寺",
+          "lat": 31.223493,
+          "lng": 121.445314,
+          "minutes": 45
+        },
+        {
+          "id": 4,
+          "position": 3,
+          "name": "豫园",
+          "lat": 31.229167,
+          "lng": 121.4875,
+          "minutes": 90
+        },
+        {
+          "id": 5,
+          "position": 4,
+          "name": "武康大楼",
+          "lat": 31.206272,
+          "lng": 121.433621,
+          "minutes": 30
+        },
+        {
+          "id": 6,
+          "position": 5,
+          "name": "上海南站",
+          "lat": 31.154425,
+          "lng": 121.42416,
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "网页操作": "在地图标记街角咖啡馆，停留 30 分钟",
+      "SQL": "SELECT id,position,name,lat,lng,minutes FROM stops WHERE trip_id=1 ORDER BY position;",
+      "sqlite3": [
+        {
+          "id": 1,
+          "position": 0,
+          "name": "上海火车站",
+          "lat": 31.251552,
+          "lng": 121.450446,
+          "minutes": 15
+        },
+        {
+          "id": 2,
+          "position": 1,
+          "name": "外滩",
+          "lat": 31.238028,
+          "lng": 121.486139,
+          "minutes": 60
+        },
+        {
+          "id": 3,
+          "position": 2,
+          "name": "静安寺",
+          "lat": 31.223493,
+          "lng": 121.445314,
+          "minutes": 45
+        },
+        {
+          "id": 4,
+          "position": 3,
+          "name": "豫园",
+          "lat": 31.229167,
+          "lng": 121.4875,
+          "minutes": 90
+        },
+        {
+          "id": 5,
+          "position": 4,
+          "name": "武康大楼",
+          "lat": 31.206272,
+          "lng": 121.433621,
+          "minutes": 30
+        },
+        {
+          "id": 6,
+          "position": 5,
+          "name": "上海南站",
+          "lat": 31.154425,
+          "lng": 121.42416,
+          "minutes": 20
+        },
+        {
+          "id": 7,
+          "position": 6,
+          "name": "街角咖啡馆",
+          "lat": 31.217814,
+          "lng": 121.400743,
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "网页操作": "修改名称并将停留时间改为 45 分钟",
+      "SQL": "SELECT id,position,name,lat,lng,minutes FROM stops WHERE trip_id=1 ORDER BY position;",
+      "sqlite3": [
+        {
+          "id": 1,
+          "position": 0,
+          "name": "上海火车站",
+          "lat": 31.251552,
+          "lng": 121.450446,
+          "minutes": 15
+        },
+        {
+          "id": 2,
+          "position": 1,
+          "name": "外滩",
+          "lat": 31.238028,
+          "lng": 121.486139,
+          "minutes": 60
+        },
+        {
+          "id": 3,
+          "position": 2,
+          "name": "静安寺",
+          "lat": 31.223493,
+          "lng": 121.445314,
+          "minutes": 45
+        },
+        {
+          "id": 4,
+          "position": 3,
+          "name": "豫园",
+          "lat": 31.229167,
+          "lng": 121.4875,
+          "minutes": 90
+        },
+        {
+          "id": 5,
+          "position": 4,
+          "name": "武康大楼",
+          "lat": 31.206272,
+          "lng": 121.433621,
+          "minutes": 30
+        },
+        {
+          "id": 6,
+          "position": 5,
+          "name": "上海南站",
+          "lat": 31.154425,
+          "lng": 121.42416,
+          "minutes": 20
+        },
+        {
+          "id": 7,
+          "position": 6,
+          "name": "梧桐树下咖啡馆",
+          "lat": 31.217814,
+          "lng": 121.400743,
+          "minutes": 45
+        }
+      ]
+    },
+    {
+      "网页操作": "确认删除新增地点",
+      "SQL": "SELECT id,position,name,lat,lng,minutes FROM stops WHERE trip_id=1 ORDER BY position;",
+      "sqlite3": [
+        {
+          "id": 1,
+          "position": 0,
+          "name": "上海火车站",
+          "lat": 31.251552,
+          "lng": 121.450446,
+          "minutes": 15
+        },
+        {
+          "id": 2,
+          "position": 1,
+          "name": "外滩",
+          "lat": 31.238028,
+          "lng": 121.486139,
+          "minutes": 60
+        },
+        {
+          "id": 3,
+          "position": 2,
+          "name": "静安寺",
+          "lat": 31.223493,
+          "lng": 121.445314,
+          "minutes": 45
+        },
+        {
+          "id": 4,
+          "position": 3,
+          "name": "豫园",
+          "lat": 31.229167,
+          "lng": 121.4875,
+          "minutes": 90
+        },
+        {
+          "id": 5,
+          "position": 4,
+          "name": "武康大楼",
+          "lat": 31.206272,
+          "lng": 121.433621,
+          "minutes": 30
+        },
+        {
+          "id": 6,
+          "position": 5,
+          "name": "上海南站",
+          "lat": 31.154425,
+          "lng": 121.42416,
+          "minutes": 20
+        }
+      ]
+    }
+  ],
+  "删除确认": [
+    "confirm"
+  ],
+  "浏览器错误": [],
+  "顺序预览": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6
+  ],
+  "顺序采用与撤销": true,
+  "附件识别": "ollama",
+  "清单确认前后": [
+    4,
+    6
+  ],
+  "导出后读回": [
+    6,
+    6
+  ],
+  "导入行程": "南京老城漫步",
+  "请求": [
+    [
+      "POST",
+      "/api/auth/register",
+      200
+    ],
+    [
+      "GET",
+      "/api/showcase",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/login",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/trips/1/stops",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "PATCH",
+      "/api/trips/1/stops/7",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "DELETE",
+      "/api/trips/1/stops/7",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "PUT",
+      "/api/trips/1/order",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "PUT",
+      "/api/trips/1/order",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "POST",
+      "/api/plan",
+      200
+    ],
+    [
+      "GET",
+      "/api/ai/status",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat",
+      200
+    ],
+    [
+      "POST",
+      "/api/chat/confirm",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "GET",
+      "/api/export",
+      200
+    ],
+    [
+      "POST",
+      "/api/import",
+      200
+    ],
+    [
+      "GET",
+      "/api/state",
+      200
+    ],
+    [
+      "POST",
+      "/api/auth/logout",
+      200
+    ]
+  ]
+}

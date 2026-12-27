@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-27T22:37:14+08:00",
+  "model": "qwen2.5:1.5b",
+  "uploads": [
+    {
+      "input": "提取待办",
+      "provider": "ollama",
+      "reply": "操作预览 · 上海一日漫游\n本机模型初选行号为 2、4，已核对待办和计划标记，排除标题、已完成和已取消的行。\n添加 2 条待办\n第 2 行 · 待办：给相机电池充电\n第 4 行 · 计划：下载离线地图\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "file": "tasks.txt",
+      "result": "已向「上海一日漫游」添加 2 条待办。",
+      "target_trip": 1,
+      "replay_http": 409,
+      "added": [
+        {
+          "id": 6,
+          "title": "待办：给相机电池充电",
+          "done": false
+        },
+        {
+          "id": 7,
+          "title": "计划：下载离线地图",
+          "done": false
+        }
+      ]
+    },
+    {
+      "input": "导入行程",
+      "provider": "rules",
+      "reply": "操作预览\n新建行程「stops」，共 3 个地点、2 条任务。\n1. 雷峰塔 · 45 分钟\n2. 花港观鱼 · 35 分钟\n3. 曲院风荷 · 50 分钟\n待办 · 准备轻便雨衣\n已完成 · 检查相机电量\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "file": "stops.csv",
+      "result": "已新建「stops」，导入 3 个地点、2 条任务。",
+      "target_trip": 2,
+      "replay_http": 409
+    },
+    {
+      "input": "导入行程",
+      "provider": "rules",
+      "reply": "操作预览\n新建行程「南京老城漫步」，共 3 个地点、2 条任务。\n1. 中华门 · 60 分钟\n2. 老门东 · 90 分钟\n3. 夫子庙 · 45 分钟\n待办 · 带上学生证\n已完成 · 确认返程车次\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "file": "trip.json",
+      "result": "已新建「南京老城漫步」，导入 3 个地点、2 条任务。",
+      "target_trip": 3,
+      "replay_http": 409
+    }
+  ],
+  "export_trip": 3,
+  "new_trip": 4,
+  "roundtrip_equal": true,
+  "invalid_latitude_http": 422,
+  "unchanged_after_rejection": true
+}
