@@ -1,10 +1,11 @@
 """公开路线预览。外部服务仅接收 WGS84 坐标，不接收地点名、备注、编号或账号。"""
 
+import itertools
 import math
 import threading
 import time
 from collections import OrderedDict
-from functools import lru_cache
+from functools import cache
 from typing import Literal
 
 import httpx
@@ -58,7 +59,7 @@ def held_karp(seconds: list[list[float]], roundtrip: bool) -> list[int]:
     end = 0 if roundtrip else n - 1
     middle = range(1, n if roundtrip else n - 1)
 
-    @lru_cache(maxsize=None)
+    @cache
     def solve(at, mask):
         if not mask:
             return seconds[at][end], (end,)
@@ -106,8 +107,12 @@ def _fetch(service: str, points: list[Point]) -> dict:
         _next_call = time.monotonic() + 1.05
         try:
             response = httpx.get(
-                url, headers={"User-Agent": "XingJiRouteLab/1.0 (educational route planner)"},
-                follow_redirects=False, timeout=httpx.Timeout(4.0, connect=3.0),
+                url,
+                headers={
+                    "User-Agent": "XingJiRouteLab/1.0 (educational route planner)"
+                },
+                follow_redirects=False,
+                timeout=httpx.Timeout(4.0, connect=3.0),
             )
             if response.status_code == 429:
                 _next_call = time.monotonic() + 60
@@ -145,22 +150,26 @@ def _road(points, original, plan):
         [_number(lat, -90, 90), _number(lng, -180, 180)]
         for lng, lat in route["geometry"]["coordinates"]
     ]
-    segments = [(_number(leg["distance"]), _number(leg["duration"])) for leg in route["legs"]]
+    segments = [
+        (_number(leg["distance"]), _number(leg["duration"])) for leg in route["legs"]
+    ]
     if len(segments) != len(order) - 1 or len(geometry) < 2:
         raise ValueError("路线几何或路段数量不完整")
     if order == original:
         baseline = sum(sec for _, sec in segments)
     else:
-        baseline = sum(times[i][j] for i, j in zip(original, original[1:]))
+        baseline = sum(times[i][j] for i, j in itertools.pairwise(original))
     return order, geometry, segments, baseline
 
 
 def _estimate(points, original, plan):
     distances = [[haversine(a, b) for b in points] for a in points]
-    times = [[meters * 3.6 / SPEED_KMH[plan.mode] for meters in row] for row in distances]
+    times = [
+        [meters * 3.6 / SPEED_KMH[plan.mode] for meters in row] for row in distances
+    ]
     order = held_karp(times, plan.roundtrip) if plan.optimize else original
-    segments = [(distances[i][j], times[i][j]) for i, j in zip(order, order[1:])]
-    baseline = sum(times[i][j] for i, j in zip(original, original[1:]))
+    segments = [(distances[i][j], times[i][j]) for i, j in itertools.pairwise(order)]
+    baseline = sum(times[i][j] for i, j in itertools.pairwise(original))
     return order, [list(points[i]) for i in order], segments, baseline
 
 
@@ -173,7 +182,14 @@ def plan_route(payload: dict | Plan) -> dict:
     if road:
         try:
             result = _road(points, original, plan)
-        except (httpx.HTTPError, TimeoutError, KeyError, TypeError, ValueError, IndexError):
+        except (
+            httpx.HTTPError,
+            TimeoutError,
+            KeyError,
+            TypeError,
+            ValueError,
+            IndexError,
+        ):
             # 不能混用部分真实路网与球面估计。一次请求中全部路段采用同一来源。
             road = False
             message = "暂时无法获取完整驾车路网。"
@@ -187,8 +203,12 @@ def plan_route(payload: dict | Plan) -> dict:
     order, geometry, segments, baseline = result
     ids = [plan.stops[i].id for i in order]
     legs = [
-        {"from_id": a, "to_id": b, "distance_km": round(meters / 1000, 2),
-         "travel_minutes": round(sec / 60, 1)}
+        {
+            "from_id": a,
+            "to_id": b,
+            "distance_km": round(meters / 1000, 2),
+            "travel_minutes": round(sec / 60, 1),
+        }
         for a, b, (meters, sec) in zip(ids, ids[1:], segments)
     ]
     travel = round(sum(sec for _, sec in segments) / 60, 1)
@@ -196,13 +216,23 @@ def plan_route(payload: dict | Plan) -> dict:
     original_minutes = round(baseline / 60, 1)
     return {
         "source": "osrm" if road else "estimate",
-        "mode": plan.mode, "network_used": road, "optimized": plan.optimize,
-        "roundtrip": plan.roundtrip, "order": ids, "geometry": geometry,
+        "mode": plan.mode,
+        "network_used": road,
+        "optimized": plan.optimize,
+        "roundtrip": plan.roundtrip,
+        "order": ids,
+        "geometry": geometry,
         "distance_km": round(sum(meters for meters, _ in segments) / 1000, 2),
-        "travel_minutes": travel, "stay_minutes": stay, "total_minutes": round(stay + travel, 1),
-        "original_minutes": original_minutes, "saved_minutes": round(original_minutes - travel, 1),
-        "legs": legs, "message": message,
-        "attribution": "© OpenStreetMap contributors · OSRM / FOSSGIS" if road else "Haversine 球面距离估算",
+        "travel_minutes": travel,
+        "stay_minutes": stay,
+        "total_minutes": round(stay + travel, 1),
+        "original_minutes": original_minutes,
+        "saved_minutes": round(original_minutes - travel, 1),
+        "legs": legs,
+        "message": message,
+        "attribution": "© OpenStreetMap contributors · OSRM"
+        if road
+        else "Haversine 球面距离估算",
     }
 
 

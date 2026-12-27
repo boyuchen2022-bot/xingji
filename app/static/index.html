@@ -1,1 +1,64 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>行迹 · 旅行路线规划</title><body style="display:grid;place-items:center;height:90vh;font:16px/1.6 Microsoft YaHei;color:#153d34;background:#f6faf6"><main style="text-align:center"><img src="/static/logo.svg" width="76" alt=""><h1>行迹</h1><p>标记想去的地方，规划下一程。</p><a href="/docs">接口文档</a></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>行迹 · 旅行路线规划</title>
+    <meta name="theme-color" content="#087963" />
+    <link rel="icon" href="/static/logo.svg" />
+    <link rel="stylesheet" href="/static/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/account.css" />
+    <script defer src="/static/vendor/leaflet.js"></script>
+    <script defer src="/static/vendor/vector.js"></script>
+    <script defer src="/static/atlas.js"></script>
+    <script defer src="/static/main.js"></script>
+    <script defer src="/static/account.js"></script>
+  </head>
+  <body>
+    <header>
+      <button data-act="route" class="logo">
+        <img alt="" src="/static/logo.svg" />行迹<span>XINGJI</span>
+      </button>
+      <nav aria-label="主导航"></nav>
+      <div id="account" class="row"></div>
+    </header>
+    <main>
+      <aside>
+        <div id="plan"><p class="empty">正在加载行程…</p></div>
+        <div id="planActions"></div>
+      </aside>
+      <section id="stage" aria-label="路线地图">
+        <div id="map"></div>
+        <div class="finder">
+          <form id="find">
+            <span id="searchIcon"></span
+            ><input
+              id="query"
+              autocomplete="off"
+              aria-label="搜索地点"
+              placeholder="搜索地图上的地点或输入坐标"
+            /><button type="button" data-act="clear" class="subtle" aria-label="清空搜索"></button>
+          </form>
+          <div id="matches" hidden></div>
+        </div>
+        <div id="mapTools" class="row"></div>
+        <div id="mapButtons"></div>
+        <div id="tip" hidden></div>
+        <div id="coverage" hidden>部分底图暂时不可用 <button data-act="retry">重试</button></div>
+        <div id="metrics" aria-live="polite"></div>
+        <div id="credit">
+          <a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> ·
+          <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> ·
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"
+            >© OpenStreetMap 贡献者</a
+          >
+          · <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM</a> ·
+          <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">纠错</a>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+    <output id="toast" aria-live="polite"></output>
+  </body>
+</html>

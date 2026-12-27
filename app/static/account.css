@@ -1,0 +1,245 @@
+/* 账号、文件与旅行助手弹窗 */
+.acc-form,
+.acc-section,
+.acc-chat-form {
+  min-width: 0;
+}
+.acc-form strong,
+.acc-chat-form strong,
+.acc-note {
+  overflow-wrap: anywhere;
+}
+.acc-note {
+  font-size: 12px;
+  color: #62736f;
+  line-height: 1.7;
+  margin: 0;
+}
+.acc-form .field,
+.acc-compose {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+.acc-form input,
+.acc-form select,
+.acc-chat-form select,
+.acc-chat-form textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.acc-switch,
+.acc-identity,
+.acc-role,
+.acc-chat-head,
+.acc-chat-foot,
+.acc-suggestions,
+#acc-review {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.acc-switch {
+  justify-content: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #62736f;
+  gap: 4px;
+}
+.acc-switch .subtle {
+  color: var(--green);
+}
+.acc-identity {
+  padding: 16px;
+  background: #eff7f4;
+  border-radius: 14px;
+  color: var(--green);
+  gap: 12px;
+}
+.acc-identity svg {
+  flex-shrink: 0;
+}
+.acc-identity strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.acc-members {
+  max-height: min(56vh, 460px);
+  overflow: auto;
+}
+.acc-role {
+  padding: 12px 0;
+  border-top: 1px solid #e4eae7;
+  font-size: 14px;
+}
+.acc-role strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+}
+.acc-role span {
+  color: var(--green);
+  font-size: 13px;
+}
+.acc-role select {
+  font-size: 13px;
+  width: auto;
+  min-width: 94px;
+}
+.acc-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.acc-section + .acc-section {
+  border-top: 1px solid #e4eae7;
+  padding-top: 18px;
+}
+.acc-section input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  height: auto;
+}
+dialog.account-chat {
+  width: min(550px, calc(100vw - 28px));
+}
+.acc-chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.acc-chat-head,
+.acc-chat-foot {
+  justify-content: space-between;
+}
+.acc-chat-head strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.acc-chat-head select {
+  flex: none;
+  width: auto;
+  max-width: 55%;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+#acc-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 128px;
+  height: clamp(170px, 37vh, 368px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border: 1px solid #e5ede9;
+  background: #f5f8f6;
+  border-radius: 14px;
+}
+.acc-message {
+  align-self: flex-start;
+  flex-shrink: 0;
+  max-width: 95%;
+  border-radius: 4px 14px 14px 14px;
+  padding: 10px 13px;
+  background: white;
+  color: #24443e;
+  box-shadow: 0 1px 3px #19372e0a;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.acc-message.mine {
+  align-self: flex-end;
+  background: var(--green);
+  color: white;
+  border-radius: 14px 4px 14px 14px;
+}
+.acc-message.waiting {
+  color: #667d76;
+}
+.acc-message small {
+  display: block;
+  margin-top: 6px;
+  color: #647d74;
+  font-size: 11px;
+}
+#acc-review {
+  margin-top: 10px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#acc-review button,
+.acc-suggestions button {
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 30px;
+}
+.acc-suggestions {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.acc-compose textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 70px;
+  max-height: 160px;
+  font: inherit;
+  line-height: 1.55;
+}
+.acc-chat-foot input[type="file"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+  color: #61706b;
+  height: auto;
+}
+.acc-form input::file-selector-button,
+.acc-chat-foot input::file-selector-button {
+  border: 1px solid #d6e2db;
+  background: #fff;
+  color: var(--green);
+  margin-right: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+.acc-chat-foot button {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .acc-role {
+    gap: 6px;
+  }
+  .acc-role select {
+    min-width: 80px;
+    padding: 6px;
+  }
+  .acc-role button {
+    padding: 7px 10px;
+  }
+  .acc-message {
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .acc-suggestions button {
+    padding: 5px 8px;
+  }
+  #acc-feed {
+    padding: 10px;
+    height: clamp(150px, 30dvh, 255px);
+  }
+  .acc-chat-foot {
+    gap: 8px;
+  }
+}

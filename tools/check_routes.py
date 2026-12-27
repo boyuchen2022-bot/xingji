@@ -2,8 +2,8 @@
 
 import json
 import sys
-from datetime import datetime, timezone
-from itertools import permutations
+from datetime import UTC, datetime
+from itertools import pairwise, permutations
 from pathlib import Path
 from unittest.mock import patch
 
@@ -38,12 +38,14 @@ def main():
 
     def record_request(url, **kwargs):
         response = get(url, **kwargs)
-        calls.append({
-            "service": response.url.path.split("/")[1],
-            "status": response.status_code,
-            "code": response.json()["code"],
-            "elapsed_ms": round(response.elapsed.total_seconds() * 1000),
-        })
+        calls.append(
+            {
+                "service": response.url.path.split("/")[1],
+                "status": response.status_code,
+                "code": response.json()["code"],
+                "elapsed_ms": round(response.elapsed.total_seconds() * 1000),
+            }
+        )
         return response
 
     def preview(client, network):
@@ -62,18 +64,22 @@ def main():
         cached = preview(client, True)
         assert online == cached and len(calls) == 2
         assert online["geometry_points"] > len(stops)
-        assert offline["source"] == "estimate" and offline["geometry_points"] == len(stops)
+        assert offline["source"] == "estimate" and offline["geometry_points"] == len(
+            stops
+        )
         assert online["stay_minutes"] == offline["stay_minutes"] == 260
         # 利用进程中已有的有向矩阵，独立穷举 4! 条固定首尾的路径。
-        matrix = planner._fetch("table", [(p["lat"], p["lng"]) for p in stops])["durations"]
+        matrix = planner._fetch("table", [(p["lat"], p["lng"]) for p in stops])[
+            "durations"
+        ]
         assert len(calls) == 2
         orders = [(0, *middle, 5) for middle in permutations(range(1, 5))]
-        cost = lambda path: sum(matrix[i][j] for i, j in zip(path, path[1:]))
+        cost = lambda path: sum(matrix[i][j] for i, j in pairwise(path))
         best = min(orders, key=cost)
         assert [i + 1 for i in best] == online["order"]
         assert abs(round(cost(best) / 60, 1) - online["travel_minutes"]) <= 0.1
     report = {
-        "checked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "checked_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "endpoint": "POST /api/plan",
         "city": "上海",
         "input_order": [s[0] for s in SHANGHAI],
@@ -97,7 +103,9 @@ def main():
     }
     output = ROOT / "evidence" / "02-route.json"
     output.parent.mkdir(exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(output)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

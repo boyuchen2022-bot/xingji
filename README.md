@@ -2,6 +2,16 @@
 
 在地图上标记想去的地方，按照交通耗时规划游览顺序，管理行前清单。基于 FastAPI、Python 3.11、SQLite、Leaflet 和原生 JavaScript 开发。
 
+![上海一日漫游](evidence/04-home.png)
+
+## 用上海六站试一遍
+
+1. 打开首页，选择驾车，查看未经排序的交通耗时。点击「规划最快路线」，对比下方的节省时间。点击信息卡可以逐段查看。
+2. 点击「采用推荐顺序」应用结果，保留撤销机会。点「返回起点」比较往返方案。采用前导出或离开预览，保留的是原顺序。
+3. 点击「地图标记」再在图上点选，填写名称、停留分钟与备注。也可以直接搜已加载的地名、示例点，或粘贴 WGS84 纬度和经度，如 `31.226,121.480`。没有全国地址搜索服务，找不到时请放大或移到对应区域。
+4. 拖动标记调整坐标，拖动列表调整顺序。手机上可用地点右侧的「…」切换起终点、移动或删除。按 Esc 退出选点或全屏。
+5. 访客可临时试用，刷新即还原。登录后把行程保存在自己的账号下。新注册用户附带一条上海示例，可另建行程。
+
 ## 安装和启动
 
 在项目根目录打开 PowerShell。使用以下命令创建独立环境。
@@ -22,12 +32,14 @@ python -m venv .venv
 - `tools/` 包含复核和部署脚本，`evidence/` 放置脱敏证据。
 - `data/` 为本机运行目录，凭据和数据库不提交。
 
-## 开发阶段
+## 阶段记录
 
-1. 创建应用、配置依赖、验证主页和 [健康检查](evidence/01-health.json)。
-
-
-2. 创建 SQLite 表、个人行程、地点、顺序、待办和路线接口。通过 [数据库命令行比对](evidence/02-sqlite.json) 和 [路网最短时间核验](evidence/02-route.json)。
+| 阶段 | 主要工作 | 验收材料 |
+| --- | --- | --- |
+| 01 项目初始化 | FastAPI、依赖和主页 | [起始页](evidence/01-initial.png) · [健康检查](evidence/01-health.json) |
+| 02 SQLite | 行程、地点、待办和路线接口 | [命令行比对](evidence/02-sqlite.json) · [路网实测](evidence/02-route.json) · [分段明细](evidence/02-legs.png) |
+| 03 AI Chat | 自然语言指令与确认写入 | [模型记录](evidence/03-ollama.json) · [聊天确认](evidence/03-chat.png) · [清单变化](evidence/03-tasks.png) |
+| 04 Ollama 与 RBAC | 登录、授权与地图交互 | [权限实测](evidence/04-roles.json) · [角色管理](evidence/04-admin.png) · [手机页面](evidence/04-mobile.png) |
 
 ## 数据与规划
 
@@ -35,10 +47,7 @@ python -m venv .venv
 
 每条线路容纳 2 至 10 个地点。普通路线固定第一站和最后一站，往返路线只固定起点。对有方向的站间时间矩阵用 Held–Karp 动态规划求解，时间复杂度 O(n²·2ⁿ)。停留时间逐站累加，回到起点不重复计时。路网结果按模型耗时排序，不含实时交通和停车等待，不能保证实际最早到达。
 
-驾车联网时仅向 [OSRM](https://project-osrm.org/) 发送 WGS84 坐标，用 Table 获取耗时矩阵，用 Route 返回道路折线。第三方服务可能记录请求。演示仅使用单个进程，限制访问频率，进程内短期缓存。步行、骑行、关闭路网或在线服务不可用时按球面直线距离和假定速度估算，虚线不表示可通行道路。请勿以本项目替代实地导航。[服务说明](https://routing.openstreetmap.de/about.html) · [地图纠错](https://www.openstreetmap.org/fixthemap)。
-
-
-3. 接入行程助手，支持查询地点与待办、通过自然语言增删改查任务，见 [真实模型记录](evidence/03-ollama.json)。
+驾车联网时仅向 [OSRM](https://project-osrm.org/) 发送 WGS84 坐标，用 Table 获取耗时矩阵，用 Route 返回道路折线。第三方服务可能记录请求。演示仅使用单个进程，限制访问频率，进程内短期缓存。步行、骑行、关闭路网或在线服务不可用时按球面直线距离和假定速度估算，虚线不表示可通行道路。请勿以本项目替代实地导航。[服务说明](https://project-osrm.org/docs/v5.24.0/api/) · [地图纠错](https://www.openstreetmap.org/fixthemap)。
 
 ## 旅行助手
 
@@ -46,3 +55,20 @@ python -m venv .venv
 - 登录后在聊天框发送“查看地点”“新增任务 带上相机”“查看我的任务”“把任务 #1 改为 带好证件”“完成任务 #1”或“删除任务 #1”。用列表显示的实际编号替换 #1。
 - `POST /api/chat` 接收 trip_id、message、provider 和可选 file。写入前返回预览，须在五分钟内调用 `POST /api/chat/confirm` 并使用一次性确认值。程序重启后预览失效。助手调用和手工修改共用权限、归属及数据校验。
 
+## 角色与账号
+
+使用 `python -m app.seed` 为新数据库生成三套演示数据。只在本机读取数据库同级的 `accounts.txt`，默认位置为 `data/accounts.txt`。随机密码不会上传到 Git。若同名账号已存在，脚本不会覆盖它们。一般演示可在页面自行注册，无需管理员密码。
+
+| 演示账号 | 角色 | 权限 |
+| --- | --- | --- |
+| visitor | 只读 | 查看自己的行程和清单 |
+| reader | 旅行者 | 创建行程、调整地点顺序、修改清单、确认助手操作 |
+| admin | 管理员 | 旅行者权限，另可点右上角账号进入「成员与权限」分配角色 |
+
+密码使用 Argon2 处理。会话令牌最长有效 7 天，后端保存摘要，浏览器使用 sessionStorage。修改角色会撤销该用户的旧会话，管理员不能调整自身角色或查看其他用户行程。服务端对所有写入检查角色和归属。
+
+## 地图与素材
+
+页面使用 Leaflet、Lucide、Pbf 和 Mapbox Vector Tile，依赖与[许可证](app/static/vendor/LICENSES.txt)随项目提供。六幅上海地标为独立 SVG。地图数据来自 [OpenFreeMap](https://openfreemap.org/) 和 [OpenMapTiles](https://openmaptiles.org/)，© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，遵循 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。`app/static/atlas` 保存上海初始视野 21 块原始矢量瓦片，文件名为 z-x-y.pbf，来源快照为 `20261220_080001_pt`。其他区域和缩放级别从 OpenFreeMap 加载，网络失败时可重试。经纬度来自地图，其他地图的加偏坐标需先转换。
+
+第 01 阶段截图从首个提交的原始文件打开。其余界面截图来自集成后复测，关联的是对应功能，未改写早期提交。
