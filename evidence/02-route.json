@@ -1,0 +1,169 @@
+{
+  "checked_at_utc": "2026-12-27T14:35:10+00:00",
+  "endpoint": "POST /api/plan",
+  "city": "上海",
+  "input_order": [
+    "上海火车站",
+    "外滩",
+    "静安寺",
+    "豫园",
+    "武康大楼",
+    "上海南站"
+  ],
+  "provider": "https://router.project-osrm.org",
+  "observed_requests": [
+    {
+      "service": "table",
+      "status": 200,
+      "code": "Ok",
+      "elapsed_ms": 931
+    },
+    {
+      "service": "route",
+      "status": 200,
+      "code": "Ok",
+      "elapsed_ms": 1069
+    }
+  ],
+  "checks": {
+    "fixed_endpoints_permutations": 24,
+    "minimum_seconds": 2005.2,
+    "matches_exhaustive_search": true,
+    "additional_calls_on_repeat": 0,
+    "additional_calls_offline": 0
+  },
+  "online": {
+    "source": "osrm",
+    "mode": "driving",
+    "network_used": true,
+    "optimized": true,
+    "roundtrip": false,
+    "order": [
+      1,
+      2,
+      4,
+      3,
+      5,
+      6
+    ],
+    "distance_km": 22.65,
+    "travel_minutes": 33.4,
+    "stay_minutes": 260,
+    "total_minutes": 293.4,
+    "original_minutes": 38.5,
+    "saved_minutes": 5.1,
+    "legs": [
+      {
+        "from_id": 1,
+        "to_id": 2,
+        "distance_km": 5.46,
+        "travel_minutes": 8.0
+      },
+      {
+        "from_id": 2,
+        "to_id": 4,
+        "distance_km": 1.82,
+        "travel_minutes": 3.6
+      },
+      {
+        "from_id": 4,
+        "to_id": 3,
+        "distance_km": 4.78,
+        "travel_minutes": 6.1
+      },
+      {
+        "from_id": 3,
+        "to_id": 5,
+        "distance_km": 3.43,
+        "travel_minutes": 5.8
+      },
+      {
+        "from_id": 5,
+        "to_id": 6,
+        "distance_km": 7.16,
+        "travel_minutes": 9.9
+      }
+    ],
+    "message": "按 OSRM 驾车路网规划，不含实时路况。",
+    "attribution": "© OpenStreetMap contributors · OSRM / FOSSGIS",
+    "geometry_points": 559,
+    "locations": [
+      "上海火车站",
+      "外滩",
+      "豫园",
+      "静安寺",
+      "武康大楼",
+      "上海南站"
+    ]
+  },
+  "offline": {
+    "source": "estimate",
+    "mode": "driving",
+    "network_used": false,
+    "optimized": true,
+    "roundtrip": false,
+    "order": [
+      1,
+      2,
+      4,
+      3,
+      5,
+      6
+    ],
+    "distance_km": 16.82,
+    "travel_minutes": 33.6,
+    "stay_minutes": 260,
+    "total_minutes": 293.6,
+    "original_minutes": 47.1,
+    "saved_minutes": 13.5,
+    "legs": [
+      {
+        "from_id": 1,
+        "to_id": 2,
+        "distance_km": 3.71,
+        "travel_minutes": 7.4
+      },
+      {
+        "from_id": 2,
+        "to_id": 4,
+        "distance_km": 0.99,
+        "travel_minutes": 2.0
+      },
+      {
+        "from_id": 4,
+        "to_id": 3,
+        "distance_km": 4.06,
+        "travel_minutes": 8.1
+      },
+      {
+        "from_id": 3,
+        "to_id": 5,
+        "distance_km": 2.21,
+        "travel_minutes": 4.4
+      },
+      {
+        "from_id": 5,
+        "to_id": 6,
+        "distance_km": 5.83,
+        "travel_minutes": 11.7
+      }
+    ],
+    "message": "按球面直线距离和 30 公里/小时估算，未使用路网，仅供参考。",
+    "attribution": "Haversine 球面距离估算",
+    "geometry_points": 6,
+    "locations": [
+      "上海火车站",
+      "外滩",
+      "豫园",
+      "静安寺",
+      "武康大楼",
+      "上海南站"
+    ]
+  },
+  "sources": [
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/fixthemap",
+    "https://routing.openstreetmap.de/about.html",
+    "https://project-osrm.org/docs/v5.24.0/api/"
+  ]
+}

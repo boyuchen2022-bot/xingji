@@ -1,0 +1,156 @@
+{
+  "环境": "FastAPI TestClient + 本机 sqlite3 命令行，独立临时数据库",
+  "sqlite3": "3.44.4",
+  "表结构": [
+    {
+      "cid": 0,
+      "name": "id",
+      "type": "INTEGER",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 1
+    },
+    {
+      "cid": 1,
+      "name": "trip_id",
+      "type": "INTEGER",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 2,
+      "name": "title",
+      "type": "TEXT",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 3,
+      "name": "done",
+      "type": "INTEGER",
+      "notnull": 1,
+      "dflt_value": null,
+      "pk": 0
+    }
+  ],
+  "任务操作": [
+    {
+      "请求": "POST /api/trips/1/tasks",
+      "状态码": 200,
+      "SQL": "SELECT id, trip_id, title, done FROM tasks WHERE trip_id=1 AND id=9;",
+      "库内结果": [
+        {
+          "id": 9,
+          "trip_id": 1,
+          "title": "确认火车票",
+          "done": 0
+        }
+      ]
+    },
+    {
+      "请求": "GET /api/state",
+      "状态码": 200,
+      "SQL": "SELECT id, trip_id, title, done FROM tasks WHERE trip_id=1 AND id=9;",
+      "库内结果": [
+        {
+          "id": 9,
+          "trip_id": 1,
+          "title": "确认火车票",
+          "done": 0
+        }
+      ]
+    },
+    {
+      "请求": "PATCH /api/trips/1/tasks/9",
+      "状态码": 200,
+      "SQL": "SELECT id, trip_id, title, done FROM tasks WHERE trip_id=1 AND id=9;",
+      "库内结果": [
+        {
+          "id": 9,
+          "trip_id": 1,
+          "title": "确认往返火车票",
+          "done": 1
+        }
+      ]
+    },
+    {
+      "请求": "DELETE /api/trips/1/tasks/9",
+      "状态码": 200,
+      "SQL": "SELECT id, trip_id, title, done FROM tasks WHERE trip_id=1 AND id=9;",
+      "库内结果": []
+    }
+  ],
+  "命令行实测": [
+    {
+      "SQL": "INSERT INTO tasks(trip_id,title,done) VALUES (1,'CLI sample',0); SELECT done FROM tasks WHERE title='CLI sample';",
+      "结果": [
+        {
+          "done": 0
+        }
+      ]
+    },
+    {
+      "SQL": "UPDATE tasks SET done=1 WHERE title='CLI sample'; SELECT done FROM tasks WHERE title='CLI sample';",
+      "结果": [
+        {
+          "done": 1
+        }
+      ]
+    },
+    {
+      "SQL": "DELETE FROM tasks WHERE title='CLI sample'; SELECT done FROM tasks WHERE title='CLI sample';",
+      "结果": []
+    }
+  ],
+  "站点次序持久化": {
+    "提交顺序": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "SQL": "SELECT id, position, name FROM stops WHERE trip_id=1 ORDER BY position;",
+    "库内结果": [
+      {
+        "id": 6,
+        "position": 0,
+        "name": "上海南站"
+      },
+      {
+        "id": 5,
+        "position": 1,
+        "name": "武康大楼"
+      },
+      {
+        "id": 4,
+        "position": 2,
+        "name": "豫园"
+      },
+      {
+        "id": 3,
+        "position": 3,
+        "name": "静安寺"
+      },
+      {
+        "id": 2,
+        "position": 4,
+        "name": "外滩"
+      },
+      {
+        "id": 1,
+        "position": 5,
+        "name": "上海火车站"
+      }
+    ]
+  },
+  "完整性": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "外键异常": []
+}
