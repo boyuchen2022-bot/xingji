@@ -1,0 +1,15 @@
+{
+  "/": {
+    "status": 200
+  },
+  "/static/logo.svg": {
+    "status": 200
+  },
+  "/api/health": {
+    "status": 200
+  },
+  "result": {
+    "service": "xingji",
+    "status": "ok"
+  }
+}
