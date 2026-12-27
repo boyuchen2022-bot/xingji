@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-27T22:37:14+08:00",
+  "model": "qwen2.5:1.5b",
+  "trip": "上海一日漫游",
+  "actions": [
+    {
+      "input": "新增任务 带上相机",
+      "provider": "ollama",
+      "reply": "操作预览 · 上海一日漫游\n新增任务「带上相机」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已新增任务「带上相机」。",
+      "target_trip": 1,
+      "replay_http": 409,
+      "task_after": {
+        "id": 5,
+        "title": "带上相机",
+        "done": false
+      }
+    },
+    {
+      "input": "查看我的任务",
+      "provider": "ollama",
+      "reply": "「上海一日漫游」共 5 条匹配任务。\n#1 已完成 · 确认往返车次\n#2 待办 · 预约豫园门票\n#3 待办 · 给相机充电\n#4 待办 · 带上折叠伞\n#5 待办 · 带上相机",
+      "unchanged_before_confirm": true,
+      "task_after": {
+        "id": 5,
+        "title": "带上相机",
+        "done": false
+      }
+    },
+    {
+      "input": "把任务 #5 改为 带好证件",
+      "provider": "ollama",
+      "reply": "操作预览 · 上海一日漫游\n修改任务 #5「带上相机」为「带好证件」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已修改任务 #5「带上相机」为「带好证件」。",
+      "target_trip": 1,
+      "replay_http": 409,
+      "task_after": {
+        "id": 5,
+        "title": "带好证件",
+        "done": false
+      }
+    },
+    {
+      "input": "完成任务 #5",
+      "provider": "ollama",
+      "reply": "操作预览 · 上海一日漫游\n完成任务 #5「带好证件」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已完成任务 #5「带好证件」。",
+      "target_trip": 1,
+      "replay_http": 409,
+      "task_after": {
+        "id": 5,
+        "title": "带好证件",
+        "done": true
+      }
+    },
+    {
+      "input": "删除任务 #5",
+      "provider": "ollama",
+      "reply": "操作预览 · 上海一日漫游\n删除任务 #5「带好证件」\n请在 5 分钟内确认，确认前不会写入。",
+      "unchanged_before_confirm": true,
+      "result": "已删除任务 #5「带好证件」。",
+      "target_trip": 1,
+      "replay_http": 409,
+      "task_after": null
+    },
+    {
+      "input": "查看地点",
+      "provider": "ollama",
+      "reply": "「上海一日漫游」共 6 个地点，计划停留 260 分钟。\n1. 上海火车站 · 15 分钟\n2. 外滩 · 60 分钟\n3. 静安寺 · 45 分钟\n4. 豫园 · 90 分钟\n5. 武康大楼 · 30 分钟\n6. 上海南站 · 20 分钟",
+      "unchanged_before_confirm": true
+    }
+  ]
+}

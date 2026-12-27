@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app" / "static"
 load_dotenv(ROOT / ".env")
 
-from . import core, trips, planner
+from . import assistant, core, planner, trips
 
 
 @asynccontextmanager
@@ -31,6 +31,7 @@ app.add_middleware(GZipMiddleware, minimum_size=1400)
 app.include_router(core.router)
 app.include_router(trips.router)
 app.include_router(planner.router)
+app.include_router(assistant.router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 _limits = {
     "/api/auth/register": 16,
@@ -96,3 +97,4 @@ def health():
     with core.connect() as db:
         db.execute("SELECT id FROM trips LIMIT 1").fetchone()
     return {"service": "xingji", "status": "ok", "database": "ok"}
+

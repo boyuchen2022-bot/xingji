@@ -37,3 +37,12 @@ python -m venv .venv
 
 驾车联网时仅向 [OSRM](https://project-osrm.org/) 发送 WGS84 坐标，用 Table 获取耗时矩阵，用 Route 返回道路折线。第三方服务可能记录请求。演示仅使用单个进程，限制访问频率，进程内短期缓存。步行、骑行、关闭路网或在线服务不可用时按球面直线距离和假定速度估算，虚线不表示可通行道路。请勿以本项目替代实地导航。[服务说明](https://routing.openstreetmap.de/about.html) · [地图纠错](https://www.openstreetmap.org/fixthemap)。
 
+
+3. 接入行程助手，支持查询地点与待办、通过自然语言增删改查任务，见 [真实模型记录](evidence/03-ollama.json)。
+
+## 旅行助手
+
+- 启动 Ollama 并执行 `ollama pull qwen2.5:1.5b`。默认本机地址为 `http://127.0.0.1:11434`。自动模式优先本机，降级时明确标注规则。云端需在本机 .env 配置兼容 Chat Completions 的 CLOUD_BASE_URL、CLOUD_API_KEY、CLOUD_MODEL，然后重启。密钥不发送给浏览器。本次使用真实本机 Qwen，云端只做模拟测试。
+- 登录后在聊天框发送“查看地点”“新增任务 带上相机”“查看我的任务”“把任务 #1 改为 带好证件”“完成任务 #1”或“删除任务 #1”。用列表显示的实际编号替换 #1。
+- `POST /api/chat` 接收 trip_id、message、provider 和可选 file。写入前返回预览，须在五分钟内调用 `POST /api/chat/confirm` 并使用一次性确认值。程序重启后预览失效。助手调用和手工修改共用权限、归属及数据校验。
+

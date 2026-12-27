@@ -1,0 +1,14 @@
+{
+  "title": "南京老城漫步",
+  "date": null,
+  "note": "从明城墙出发，傍晚到秦淮河边散步。",
+  "stops": [
+    {"name": "中华门", "lat": 32.0131, "lng": 118.7819, "minutes": 60, "note": "先看瓮城"},
+    {"name": "老门东", "lat": 32.0143, "lng": 118.7899, "minutes": 90, "note": "安排午餐"},
+    {"name": "夫子庙", "lat": 32.0206, "lng": 118.7918, "minutes": 45, "note": "沿河走一段"}
+  ],
+  "tasks": [
+    {"title": "带上学生证", "done": false},
+    {"title": "确认返程车次", "done": true}
+  ]
+}
