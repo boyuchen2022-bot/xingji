@@ -2,6 +2,8 @@
 
 在地图上标记想去的地方，按照交通耗时规划游览顺序，管理行前清单。基于 FastAPI、Python 3.11、SQLite、Leaflet 和原生 JavaScript 开发。
 
+[访问公网演示](https://hurghh7ryistfdwjv2jgq5jd24.srv.us/) · [私有仓库](https://atomgit.com/gcw_d5SMUfI4/xingji) · [部署方法](#部署与恢复)
+
 ![上海一日漫游](evidence/04-home.png)
 
 ## 用上海六站试一遍
@@ -41,6 +43,7 @@ python -m venv .venv
 | 03 AI Chat | 自然语言指令与确认写入 | [模型记录](evidence/03-ollama.json) · [聊天确认](evidence/03-chat.png) · [清单变化](evidence/03-tasks.png) |
 | 04 Ollama 与 RBAC | 登录、授权与地图交互 | [权限实测](evidence/04-roles.json) · [角色管理](evidence/04-admin.png) · [手机页面](evidence/04-mobile.png) |
 | 05 导入导出与附件 | 行程备份、文件预览和任务提取 | [文件结果](evidence/05-import.json) · [网页与数据库](evidence/05-ui.json) · [选点](evidence/05-pin.png) · [附件预览](evidence/05-assistant.png) |
+| 06 公网部署 | Windows 托管与 HTTPS 验证 | [公网截图](evidence/06-public.png) · [直连请求](evidence/06-live.json) · [网页操作](evidence/06-browser.json) · [回归测试](evidence/06-tests.txt) |
 
 ## 数据与规划
 
@@ -93,3 +96,18 @@ python -m venv .venv
 | `python tools/check_ui.py` | 占用本机 8167 端口，临时库、sqlite3 CLI、Playwright Chromium，验证选点、编辑删除、应用撤销、附件及导入导出 |
 
 网页实测前执行 `python -m pip install playwright` 和 `python -m playwright install chromium`。浏览器用临时账号运行，默认不读取演示密码。
+
+## 部署与恢复
+
+这次采用 Windows 本机常驻服务加 srv.us 转发。演示站点走 HTTPS，行程数据保存在这台电脑上。中国大陆出口的无代理测试曾成功访问。不同运营商、校园网和日期的访问情况可能不同。转发服务能处理经过它的请求，只用于教学演示，勿上传敏感旅行资料或复用重要密码。
+
+1. 在 Windows 10/11 安装 Python 3.11，首次运行双击「首次安装.cmd」。脚本建虚拟环境、安装依赖、生成本机演示账号并启动。已使用手动命令运行 Uvicorn 时不要再启动第二份服务。
+2. 后续使用「启动本地.cmd」或 `python tools/serve.py start`。服务只在 127.0.0.1 的 8166 端口监听。健康检查为 `GET /api/health`。SQLite 默认位于 `data/trip.sqlite3`，建议停服后备份。可用 `TRIP_DB` 指定不同的数据库路径。
+3. 公网演示需要 Windows OpenSSH 客户端和允许 SSH 出站的网络。运行「启动公网.cmd」或 `python tools/serve.py start --public`，只转发应用端口。首次在本机用户目录下的 `%LOCALAPPDATA%\FastAPIDemos\xingji` 生成独立身份。只在核验本机和公网健康检查后记录公网地址。
+4. 用「查看状态.cmd」或 `python tools/serve.py status` 查看当前地址。`data/public_url.txt` 为实时入口。托管器运行期间会尝试重启异常退出的应用并重连转发。关机、休眠、断网、托管器退出或第三方中断会影响访问，重新启动后请核实地址。此方案无永久域名或可用性承诺。
+5. 使用「停止服务.cmd」或 `python tools/serve.py stop` 关闭本项目及公网转发。已开启公网时如要切回仅本机模式，请先停止再启动本地。原有数据库保留。
+6. 用 `python tools/verify_live.py` 比对 HTTPS 实际响应、本机文件、权限和任务操作，写入的随机账号会核对归属后清理。若数据库路径改动，先在同一终端设置匹配的 TRIP_DB。用 `python tools/check_public.py` 测试访客规划、采用、撤销及标记刷新，使用 Playwright。
+
+### 可选 Git 更新
+
+在包含 Git 历史的受信任 Windows 部署副本，先用「首次安装.cmd」建好虚拟环境。检查新代码和依赖后，可执行 `git -c core.hooksPath=.githooks pull --ff-only`。当 Git 完成合并，`post-merge` 会在 main 分支对正在运行的项目执行 pytest 和 Ruff，都通过才重启。仅当有已核验的公网地址时恢复公网模式。测试失败不会主动重启，工作目录已更新，需人工检查静态文件和依赖。脚本不保存凭据、不轮询、不自动修改系统启动项。本次只做模拟重启测试，未在本机启用持续拉取。

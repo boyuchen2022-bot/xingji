@@ -1,0 +1,313 @@
+{
+  "time": "2026-12-27T22:52:53+08:00",
+  "site": "https://hurghh7ryistfdwjv2jgq5jd24.srv.us",
+  "proxies": false,
+  "TLS_verify": true,
+  "redirects": false,
+  "method": "直连 HTTPS，对比本机首页、健康响应和静态资源，验证匿名驾车规划与临时账号的任务读写。地区为本次出口，耗时为最后一次请求的秒数。",
+  "checks": [
+    {
+      "request": "GET /api/health",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.891,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.093,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/account.css",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.953,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/account.js",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.0,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/atlas.js",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.187,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/atlas/12-3430-1673.pbf",
+      "expected": 200,
+      "status": 200,
+      "seconds": 3.516,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/logo.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.0,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/main.js",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.157,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/1.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.828,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/2.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.875,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/3.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.234,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/4.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.828,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/5.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.14,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/spots/6.svg",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.109,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/style.css",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.766,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/vendor/leaflet.css",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.141,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/vendor/leaflet.js",
+      "expected": 200,
+      "status": 200,
+      "seconds": 5.922,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /static/vendor/vector.js",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.844,
+      "attempts": 1,
+      "same_as_local": true
+    },
+    {
+      "request": "GET /api/showcase",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.328,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/auth/me",
+      "expected": 401,
+      "status": 401,
+      "seconds": 1.203,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/state",
+      "expected": 401,
+      "status": 401,
+      "seconds": 1.125,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/admin/users",
+      "expected": 401,
+      "status": 401,
+      "seconds": 0.859,
+      "attempts": 1
+    },
+    {
+      "request": "POST /api/trips",
+      "expected": 401,
+      "status": 401,
+      "seconds": 1.0,
+      "attempts": 1
+    },
+    {
+      "request": "POST /api/plan",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.016,
+      "attempts": 1
+    },
+    {
+      "request": "POST /api/auth/register",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.313,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/auth/me",
+      "expected": 200,
+      "status": 200,
+      "seconds": 1.469,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/admin/users",
+      "expected": 403,
+      "status": 403,
+      "seconds": 1.718,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/state",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.829,
+      "attempts": 1
+    },
+    {
+      "request": "POST /api/trips/{id}/tasks",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.843,
+      "attempts": 1
+    },
+    {
+      "request": "PATCH /api/trips/{id}/tasks/{id}",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.985,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/state",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.828,
+      "attempts": 1
+    },
+    {
+      "request": "DELETE /api/trips/{id}/tasks/{id}",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.922,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/state",
+      "expected": 200,
+      "status": 200,
+      "seconds": 2.609,
+      "attempts": 1
+    },
+    {
+      "request": "POST /api/auth/logout",
+      "expected": 200,
+      "status": 200,
+      "seconds": 0.859,
+      "attempts": 1
+    },
+    {
+      "request": "GET /api/auth/me",
+      "expected": 401,
+      "status": 401,
+      "seconds": 0.875,
+      "attempts": 1
+    }
+  ],
+  "health": {
+    "service": "xingji",
+    "status": "ok",
+    "database": "ok"
+  },
+  "verified_static_files": 16,
+  "showcase": {
+    "trips": 3,
+    "stops": [
+      6,
+      4,
+      4
+    ]
+  },
+  "driving": {
+    "mode": "driving",
+    "source": "osrm",
+    "network_used": true,
+    "optimized": true,
+    "order": [
+      1,
+      2,
+      4,
+      3,
+      5,
+      6
+    ],
+    "distance_km": 22.65,
+    "original_minutes": 38.5,
+    "travel_minutes": 33.4,
+    "saved_minutes": 5.1,
+    "stay_minutes": 260,
+    "total_minutes": 293.4,
+    "geometry_points": 559
+  },
+  "public_checks_passed": true,
+  "test_account_removed": true,
+  "member_checks_passed": true,
+  "region_from_trace": "CN",
+  "cn_verified": true
+}

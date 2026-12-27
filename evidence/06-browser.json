@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-27T22:53:44+08:00",
+  "url": "https://hurghh7ryistfdwjv2jgq5jd24.srv.us",
+  "browser": "Chromium · 1500 × 968",
+  "proxy": false,
+  "guest": true,
+  "seconds_to_summary": 7.78,
+  "order": [
+    "上海火车站",
+    "外滩",
+    "豫园",
+    "静安寺",
+    "武康大楼",
+    "上海南站"
+  ],
+  "summary": "最快顺序 · 驾车路网\n节省 5.1 分钟\n总里程\n22.6km\n交通耗时\n33.4分\n含停留\n4 时 53分",
+  "adopt_and_undo": true,
+  "markers_before_added_reloaded": [
+    6,
+    7,
+    6
+  ],
+  "failed_resources": [],
+  "errors": []
+}
