@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行迹 · 出行路线规划</title>
+<meta name="description" content="在地图上标记想去的地方，按照交通耗时规划游览顺序，管理行前清单与旅程。">
+<style>
+:root{--ink:#0f172a;--muted:#5b6474;--bg:#f4f6fb;--card:#ffffff;--line:#e3e8f0;--a:#0f766e;--b:#0ea5e9;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--a)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:64px 0 56px}
+.hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.06em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;margin:0 0 18px}
+.hero h1{margin:0 0 12px;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.25}
+.hero p.lead{margin:0 0 26px;max-width:780px;font-size:1.06rem;opacity:.94}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.25)}
+.btn.primary{background:#fff;color:var(--a)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+main{padding:34px 0 10px}
+section{margin:0 0 44px}
+h2{font-size:1.35rem;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:1.1em;border-radius:3px;background:linear-gradient(var(--a),var(--b))}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(15,23,42,.05)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;font-size:.92rem;color:var(--muted)}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.note{font-size:.9rem;color:var(--muted);margin-top:10px}
+.links ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.links li a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;color:var(--ink)}
+.links li a::after{content:"→";color:var(--a)}
+.links li a:hover{border-color:var(--a)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:.85rem;color:var(--muted)}
+@media (max-width:700px){.gallery{grid-template-columns:1fr}.hero{padding:46px 0 40px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FastAPI · Python 3.11 · SQLite · Leaflet · 原生 JavaScript</p>
+    <h1>行迹 · 出行路线规划</h1>
+    <p class="lead">在地图上标记想去的地方，按照交通耗时规划游览顺序，管理行前清单与旅程。</p>
+    <div class="actions">
+      <a class="btn primary" href="https://atomgit.com/gcw_d5SMUfI4/xingji">源码</a>
+      <a class="btn ghost" href="https://github.com/boyuchen2022-bot/xingji">GitHub 仓库</a>
+      
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>界面截图</h2>
+    <div class="gallery">
+      <figure><img src="assets/shot-01.jpg" alt="首页 · 上海六站行程与地图" loading="lazy"><figcaption>首页 · 上海六站行程与地图</figcaption></figure>
+      <figure><img src="assets/shot-02.jpg" alt="行前清单与待办" loading="lazy"><figcaption>行前清单与待办</figcaption></figure>
+      <figure><img src="assets/shot-03.jpg" alt="路线分段与耗时明细" loading="lazy"><figcaption>路线分段与耗时明细</figcaption></figure>
+      <figure><img src="assets/shot-04.jpg" alt="地图选点" loading="lazy"><figcaption>地图选点</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>功能一览</h2>
+    <div class="features">
+      <div class="card"><h3>景点与交通耗时</h3><p>选择驾车等出行方式，查看未完成景点的站间交通耗时；联网用 OSRM 路网矩阵，离线按球面直线距离估算。</p></div>
+      <div class="card"><h3>路线规划</h3><p>Held–Karp 动态规划求最快游览顺序，对比节省时间与往返方案；采用前可撤销，离开预览保留原顺序。</p></div>
+      <div class="card"><h3>地图选点与排序</h3><p>点击「地图标记」在图上选点，填写名称、停留分钟、备注，或粘贴 WGS84 坐标（如 31.226,121.480）；支持拖拽标记与列表排序。</p></div>
+      <div class="card"><h3>行前清单 / 待办</h3><p>行程与待办联动，支持纸质清单导入、文件预览与任务提取。</p></div>
+      <div class="card"><h3>多旅程与账号</h3><p>访客可临时试用（刷新还原）；登录后保存多条行程，新用户附带一条上海六站示例。</p></div>
+      <div class="card"><h3>验收材料</h3><p>evidence/ 目录保留各阶段健康检查、SQLite 比对、路网实测、权限实测与公网截图。</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>快速开始</h2>
+    <pre><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8166</code></pre>
+    <p class="note">启动后打开 http://127.0.0.1:8166/ ，接口文档在 /docs 。默认仅用单个进程；公网演示可用 tools/serve.py --public 建立临时 SSH 转发。</p>
+  </section>
+  <section class="links">
+    <h2>更多资料</h2>
+    <ul>
+      <li><a href="https://github.com/boyuchen2022-bot/xingji/blob/main/README.md">README 完整说明</a></li>
+      <li><a href="https://github.com/boyuchen2022-bot/xingji/tree/main/tests">自动化测试目录</a></li>
+      <li><a href="https://github.com/boyuchen2022-bot/xingji/tree/main/evidence">验收证据 evidence/</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    本项目为 FastAPI + SQLite 应用，本页是 GitHub Pages 项目主页（静态展示与运行说明）；完整交互需在本地按「快速开始」启动后端。源码托管于 <a href="https://github.com/boyuchen2022-bot/xingji">github.com/boyuchen2022-bot/xingji</a>，原始仓库：<a href="https://atomgit.com/gcw_d5SMUfI4/xingji">https://atomgit.com/gcw_d5SMUfI4/xingji</a>。
+  </div>
+</footer>
+</body>
+</html>
